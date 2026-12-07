@@ -1,0 +1,27 @@
+# GDevelop export folders
+/builds/
+/export/
+
+# GDevelop cache
+*.cache
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Node modules (if ever used for extensions)
+node_modules/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+
+# Local Code Bundles and Changes
+code.txt
+*-code.txt
+apply-changes.mjs
+undo-changes.mjs
+.apply-backup/
+code-bundle.txt
