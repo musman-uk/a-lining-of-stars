@@ -1,0 +1,115 @@
+name: Bundle Code
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set bundle filename
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          echo "BUNDLE_FILE=${REPO_NAME,,}-code.txt" >> "$GITHUB_ENV"
+
+      - name: Generate code bundle
+        run: |
+          python3 - << 'EOF'
+          import os
+          import subprocess
+          from pathlib import Path
+
+          out_name = os.environ["BUNDLE_FILE"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          ref = os.environ.get("GITHUB_REF_NAME", "main")
+
+          SKIP_CONTENT_DIRS = {
+              ".git",
+              ".github",
+              ".vscode",
+              ".idea",
+              "assets",
+              "builds",
+              "export",
+              "exports",
+              "dist",
+              "build",
+              "node_modules",
+          }
+
+          HIDE_TREE_DIRS = {".git", ".github", ".vscode", ".idea", "export", "exports"}
+
+          SKIP_NAMES = {
+              out_name,
+              ".gitkeep",
+              ".DS_Store",
+              "Thumbs.db",
+              "package-lock.json",
+              "yarn.lock",
+              "pnpm-lock.yaml",
+          }
+
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          all_paths = [
+              Path(p) for p in tracked
+              if Path(p).is_file() and not Path(p).is_symlink()
+          ]
+
+          def sort_key(p: Path):
+              if len(p.parts) == 1:
+                  priority = 0 if p.name in {"README.md", "RECORD.md"} else 1
+                  return (priority, p.as_posix())
+              if p.parts[0] == "game":
+                  return (2, p.as_posix())
+              return (3, p.as_posix())
+
+          sorted_paths = sorted(all_paths, key=sort_key)
+          bundled_files = []
+
+          for path in sorted_paths:
+              if any(part in SKIP_CONTENT_DIRS for part in path.parts):
+                  continue
+              if path.name in SKIP_NAMES:
+                  continue
+              if path.name.endswith(".autosave") or ".autosave." in path.name:
+                  continue
+              if path.name.endswith((".min.js", ".min.css")):
+                  continue
+
+              raw = path.read_bytes()
+              if b"\x00" in raw[:8192]:
+                  continue
+
+              bundled_files.append((path, raw.decode("utf-8", errors="replace").rstrip()))
+
+          with open(out_name, "w", encoding="utf-8") as out:
+              out.write(f"# Code Bundle: {repo} ({ref})\n\n")
+
+              out.write("## Repository File Tree\n")
+              for path in sorted(all_paths, key=lambda p: p.as_posix()):
+                  if any(part in HIDE_TREE_DIRS for part in path.parts):
+                      continue
+                  out.write(f"- {path.as_posix()}\n")
+              out.write("\n")
+
+              for path, content in bundled_files:
+                  out.write(f"{'=' * 60}\n")
+                  out.write(f"FILE: {path.as_posix()}\n")
+                  out.write(f"{'=' * 60}\n\n")
+                  out.write(content + "\n\n")
+
+          print(f"Bundled {len(bundled_files)} files into {out_name}")
+          EOF
+
+      - name: Upload bundle as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BUNDLE_FILE }}
+          path: ${{ env.BUNDLE_FILE }}
