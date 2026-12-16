@@ -1,6 +1,6 @@
 # ✨ A Lining Of Stars
 
-This repository contains A Lining Of Stars - A 2D ambient game built in GDevelop set beneath a quiet night sky, focusing on stillness, constellation‑making, and ephemeral beauty.
+This repository contains [A Lining Of Stars](https://musman-uk.itch.io/a-lining-of-stars) - A 2D ambient game built in GDevelop set beneath a quiet night sky.
 
 ---
 
