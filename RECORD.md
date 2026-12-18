@@ -79,18 +79,18 @@
 
 ## 5. Roadmap
 
-### v0.1.0 — Prototype
+### v0.1.0 – Prototype
 - Stabilise star spawn pacing, selection state handling, and line lifecycle cleanup  
 - Add subtle HUD indicators for lines made and stars shown on the UI layer  
 - Introduce gentle ambient audio and soft plink cues on selection and connection  
 - Prepare first exportable build  
 
-### v0.2.0 — Atmosphere Pass
+### v0.2.0 – Atmosphere Pass
 - Refine star glow shaders, background depth, and occasional ambient shooting stars  
 - Tune line shimmer curves and selection feedback across desktop and mobile screens  
 - Add minimal menu/audio toggle controls without disrupting sky immersion  
 
-### v1.0.0 — First Release
+### v1.0.0 – First Release
 - Finalise core endless sandbox loop and visual polish  
 - Ensure smooth 60fps performance and clean object lifecycle management  
 - Document final architecture and constraints
