@@ -9,8 +9,7 @@ This repository contains [A Lining Of Stars](https://musman-uk.itch.io/a-lining-
 A short summary of what each part of the project contains:
 
 `assets/` – sprites, audio, fonts, and visual elements  
-`builds/` – exported builds  
-`export/` – temporary GDevelop exports  
+`export/` – exportered builds  
 `game/` – core GDevelop project files, scenes, and event logic  
 `.gitignore` – project‑level ignore rules  
 `README.md` – main overview of the project  
@@ -27,7 +26,7 @@ The following process is in conjunction with the game's development:
 - assets are organised in the `assets/` folder to keep visuals and audio clear and intentional  
 - project files in `game/` hold the scenes, events, and logic that define the game’s behaviour  
 - the repository root records the project’s direction through the roadmap, dev log, changelog, and design notes  
-- when a build is ready to test, GDevelop exports it into the `builds/` directory  
+
 
 ---
 
