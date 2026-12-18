@@ -32,7 +32,9 @@ The following process is in conjunction with the game's development:
 
 ## Status
 
-In Development
+Version: `1.0.0` – Published
+
+Release Date: 18<sup>th</sup> December 2026
 
 ---
 
